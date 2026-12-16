@@ -62,7 +62,6 @@ export default function ContactPage() {
                     <span className="w-24 shrink-0 text-[11px] tracking-[0.16em] text-white/45 uppercase transition-colors group-hover:text-[#0b0a08]/60">{channel.label}</span>
                     <span className="min-w-0 flex-1 truncate text-[clamp(1.15rem,min(2.3vw,4.6vh),3rem)] font-semibold tracking-[-0.04em]">{channel.value}</span>
                     <span className="hidden text-[12px] text-white/45 transition-colors group-hover:text-[#0b0a08]/60 sm:block lg:hidden 2xl:block">{channel.note}</span>
-                    <span aria-hidden="true" className="text-[1.4rem] transition-transform duration-500 group-hover:rotate-45">↗</span>
                   </a>
                 </li>
               ))}

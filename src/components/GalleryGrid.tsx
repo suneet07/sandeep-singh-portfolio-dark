@@ -138,11 +138,11 @@ export default function GalleryGrid({ photos, theme }: { photos: GalleryPhoto[];
           />
           <div onClick={(event) => event.stopPropagation()} className="flex w-full max-w-3xl items-center justify-between gap-4 text-white">
             <button type="button" onClick={() => step(-1)} className="rounded-full border border-white/25 px-4 py-2 text-sm hover:border-white/60">
-              ← Prev
+              Prev
             </button>
             <p className="text-center text-sm text-white/80">{current.caption}</p>
             <button type="button" onClick={() => step(1)} className="rounded-full border border-white/25 px-4 py-2 text-sm hover:border-white/60">
-              Next →
+              Next
             </button>
           </div>
           <button type="button" onClick={() => setOpen(null)} aria-label="Close" className="absolute top-4 right-4 rounded-full border border-white/25 px-3 py-1.5 text-sm text-white hover:border-white/60">

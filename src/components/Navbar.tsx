@@ -6,7 +6,7 @@
 //   Centre: text links; the active one gets a short yellow underline that
 //           slides between links (framer-motion layoutId). No pills.
 //           Senior's gallery photo-fan kept.
-//   Right:  "Let's talk" as an underlined text link with an arrow.
+//   Right:  "Let's talk" as an underlined text link (no arrow).
 //   Bottom edge: hairline border + thin yellow scroll-progress line.
 // Phones: menu button opens a full-width list under the bar.
 // -----------------------------------------------------------------------------
@@ -124,16 +124,13 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center justify-end gap-5">
-            {/* Text CTA: underline grows on hover, arrow nudges up-right */}
+            {/* Text CTA: underline grows on hover */}
             <Link
               href="/contact"
               onClick={select}
               className="group relative hidden items-center gap-2 py-1 text-[14px] font-semibold sm:inline-flex"
             >
               Let&apos;s talk
-              <span aria-hidden="true" className="text-[#f5c400] transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                ↗
-              </span>
               <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-50 bg-[#f4f1ea]/40 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-x-100 group-hover:bg-[#f5c400]" />
             </Link>
 
@@ -164,7 +161,7 @@ export default function Navbar() {
               <nav aria-label="Primary" className="flex flex-col px-4 pb-4 sm:px-8">
                 <NavLinks active={active} onSelect={select} stacked layoutId="nav-active-mobile" />
                 <Link href="/contact" onClick={select} className="mt-4 text-[15px] font-semibold text-[#f5c400] sm:hidden">
-                  Let&apos;s talk ↗
+                  Let&apos;s talk
                 </Link>
               </nav>
             </motion.div>

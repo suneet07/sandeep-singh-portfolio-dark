@@ -100,9 +100,6 @@ export default function FinalCta() {
           >
             <span className="text-[15px] font-semibold tracking-[-0.02em]">
               Let&apos;s talk
-              <span aria-hidden="true" className="mt-1 block text-2xl transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:rotate-45">
-                ↗
-              </span>
             </span>
           </Link>
         </div>

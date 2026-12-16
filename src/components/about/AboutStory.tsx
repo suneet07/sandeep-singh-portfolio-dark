@@ -110,7 +110,7 @@ export default function AboutStory() {
               className="group flex items-center gap-4 rounded-2xl bg-white py-3 pr-5 pl-4 text-[#0b0a08] transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1"
             >
               <Image src="/ldm-logo.webp" alt="Lets Digital Marketing" width={420} height={217} className="h-10 w-auto" />
-              <span className="text-[13px] font-medium">The agency ↗</span>
+              <span className="text-[13px] font-medium">The agency</span>
             </a>
             <a
               href="https://www.fusionviral.com/"
@@ -119,7 +119,7 @@ export default function AboutStory() {
               className="group flex items-center gap-4 rounded-2xl bg-white py-3 pr-5 pl-4 text-[#0b0a08] transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1"
             >
               <Image src="/fusionviral-logo.webp" alt="Fusion Viral" width={1619} height={248} className="h-6 w-auto" />
-              <span className="text-[13px] font-medium">The studio ↗</span>
+              <span className="text-[13px] font-medium">The studio</span>
             </a>
           </div>
         </div>

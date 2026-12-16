@@ -133,12 +133,9 @@ export default function BriefForm() {
       <div className="flex flex-wrap items-center gap-3">
         <button
           type="submit"
-          className="group inline-flex h-[3.25rem] items-center gap-4 rounded-full bg-[#f5c400] pr-1.5 pl-6 text-[14px] font-semibold text-[#0b0a08] transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.97]"
+          className="group inline-flex h-[3.25rem] items-center rounded-full bg-[#f5c400] px-7 text-[14px] font-semibold text-[#0b0a08] transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.97]"
         >
           Send on WhatsApp
-          <span aria-hidden="true" className="grid size-10 place-items-center rounded-full bg-[#0b0a08] text-[#f5c400] transition-transform duration-500 group-hover:rotate-45">
-            ↗
-          </span>
         </button>
         <button type="button" onClick={sendEmail} className="h-[3.25rem] rounded-full px-5 text-[14px] font-medium text-white/80 ring-1 ring-white/20 transition-colors hover:text-white hover:ring-white/50">
           Email instead

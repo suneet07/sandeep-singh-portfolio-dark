@@ -131,9 +131,6 @@ export default function Footer() {
               className="group inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 px-[1.2em] py-[0.65em] text-[clamp(12.5px,0.75vw,15px)] font-medium text-[#f4f1ea] transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:border-[#f5c400] hover:bg-[#f5c400] hover:text-[#0b0a08] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5c400] active:scale-[0.98]"
             >
               Back to top
-              <span aria-hidden="true" className="transition-transform duration-500 group-hover:-translate-y-0.5">
-                ↑
-              </span>
             </button>
           </div>
         </div>
