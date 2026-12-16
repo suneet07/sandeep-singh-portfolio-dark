@@ -3,7 +3,8 @@
 // -----------------------------------------------------------------------------
 // FOOTER — Prakritik wali alignment, but dark/yellow theme ke saath.
 // Layout (desktop):
-//   1. Ek centred column (max-w-[76rem]) — edge-to-edge nahi, beech me rehta hai.
+//   1. Poori width use karta hai (max-w-[2400px] + 6vw side padding) taaki wide
+//      screens pe side me khaali patti na bache (client feedback: "doesnt fit fully").
 //   2. Left: brand name (yellow) + bada do-line tagline.
 //      Right of centre: link columns (Pages, Follow, Contact) with yellow
 //      small-caps headings.
@@ -38,7 +39,7 @@ const SOCIAL = [
 
 // Column heading — chhota, yellow, small caps (Prakritik ke gold headings jaisa)
 function ColTitle({ children }: { children: React.ReactNode }) {
-  return <p className="mb-4 text-[11px] font-semibold tracking-[0.16em] text-[#f5c400] uppercase">{children}</p>;
+  return <p className="mb-4 text-[clamp(11px,0.65vw,13px)] font-semibold tracking-[0.16em] text-[#f5c400] uppercase">{children}</p>;
 }
 
 // Link: halka white, hover pe yellow underline left se grow hota hai
@@ -54,30 +55,30 @@ export default function Footer() {
 
   return (
     <footer className="rounded-t-[2rem] border-t border-white/10 bg-[#0b0a08] text-[#f4f1ea]">
-      <div className="mx-auto w-full max-w-[76rem] px-5 pt-10 sm:px-8 lg:pt-12">
+      <div className="mx-auto w-full max-w-[2400px] px-5 pt-10 sm:px-8 lg:px-[6vw] lg:pt-[clamp(3rem,4vw,5rem)]">
         {/* ---- 1. Brand + tagline (left) | link columns (right of centre) ---- */}
-        <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
           <div>
             <Link
               href="/"
-              className="text-[1.6rem] font-semibold tracking-[-0.03em] text-[#f5c400] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f5c400]"
+              className="text-[clamp(1.6rem,1.8vw,2.6rem)] font-semibold tracking-[-0.03em] text-[#f5c400] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f5c400]"
             >
               Sandeep Singh
             </Link>
             {/* Do-line tagline: pehli line bold, doosri light — Prakritik jaisa contrast */}
-            <p className="mt-4 text-[clamp(1.6rem,2.6vw,2.4rem)] leading-[1.05] tracking-[-0.035em]">
+            <p className="mt-4 text-[clamp(1.6rem,2.9vw,4.4rem)] leading-[1.05] tracking-[-0.035em]">
               <span className="block font-semibold">Brands built to be seen.</span>
               <span className="block font-light text-white/70">Growth built to last.</span>
             </p>
-            <p className="mt-4 max-w-[26rem] text-[14px] leading-relaxed text-white/50">
+            <p className="mt-4 max-w-[36rem] text-[clamp(14px,0.85vw,17px)] leading-relaxed text-white/50">
               Founder &amp; CEO of Lets Digital Marketing and Fusion Viral.{" "}
               {/* Address ek line me tootne na paye ("E-" / "44/A" split avoid) */}
               <span className="whitespace-nowrap">E-44/A, Jawahar Park,</span> Laxmi Nagar, New Delhi 110092.
             </p>
           </div>
 
-          {/* Teen link columns; mobile pe 2 + 1 grid */}
-          <div className="grid grid-cols-2 gap-x-10 gap-y-8 text-[14px] sm:grid-cols-[auto_auto_auto] lg:gap-x-14">
+          {/* Teen link columns right half me barabar phaile hue; mobile pe 2 + 1 grid */}
+          <div className="grid grid-cols-2 gap-x-10 gap-y-8 text-[clamp(14px,0.85vw,17px)] sm:grid-cols-[1fr_1fr_auto] lg:gap-x-12">
             <nav aria-label="Footer">
               <ColTitle>Pages</ColTitle>
               <ul className="space-y-2.5">
@@ -120,14 +121,14 @@ export default function Footer() {
         </div>
 
         {/* ---- 2. Patli line + bottom row (credit | copyright | back to top) ---- */}
-        <div className="mt-10 grid items-center gap-4 border-t border-white/10 pt-5 pb-20 text-center sm:pb-5 text-[12.5px] text-white/50 sm:grid-cols-[1fr_auto_1fr] sm:text-left">
+        <div className="mt-10 grid items-center lg:mt-[clamp(2.5rem,3.5vw,4.5rem)] gap-4 border-t border-white/10 pt-5 pb-20 text-center sm:pb-5 text-[clamp(12.5px,0.75vw,15px)] text-white/50 sm:grid-cols-[1fr_auto_1fr] sm:text-left">
           <p>Lets Digital Marketing · Fusion Viral</p>
           <p className="sm:text-center">© 2026 Sandeep Singh. All rights reserved.</p>
           <div className="flex justify-center sm:justify-end">
             <button
               type="button"
               onClick={scrollTop}
-              className="group inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-[12.5px] font-medium text-[#f4f1ea] transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:border-[#f5c400] hover:bg-[#f5c400] hover:text-[#0b0a08] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5c400] active:scale-[0.98]"
+              className="group inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/20 px-[1.2em] py-[0.65em] text-[clamp(12.5px,0.75vw,15px)] font-medium text-[#f4f1ea] transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:border-[#f5c400] hover:bg-[#f5c400] hover:text-[#0b0a08] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5c400] active:scale-[0.98]"
             >
               Back to top
               <span aria-hidden="true" className="transition-transform duration-500 group-hover:-translate-y-0.5">
