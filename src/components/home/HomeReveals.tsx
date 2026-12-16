@@ -12,7 +12,8 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 
-export default function HomeReveals({ children }: { children: ReactNode }) {
+// `className` lets other pages (About, Contact) reuse it with their own colours.
+export default function HomeReveals({ children, className = "bg-[#f4f1ea] text-[#0b0a08]" }: { children: ReactNode; className?: string }) {
   const root = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -41,7 +42,7 @@ export default function HomeReveals({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <main ref={root} className="home-grain flex-1 bg-[#f4f1ea] text-[#0b0a08]">
+    <main ref={root} className={`home-grain flex-1 ${className}`}>
       {children}
     </main>
   );

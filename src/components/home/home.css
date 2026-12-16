@@ -35,3 +35,12 @@
   background-position: 0 88%;
   padding-inline: 0.04em;
 }
+
+/* About hero: the outlined name slides left forever (two copies = seamless loop) */
+@keyframes about-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="about-marquee"] { animation: none !important; }
+}
