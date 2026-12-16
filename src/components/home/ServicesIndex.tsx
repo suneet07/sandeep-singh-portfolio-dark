@@ -12,11 +12,16 @@
 // Phones / tablets: the same six items stack as rows; the open one expands
 // downwards. Tap to open.
 //
+// Photos: every panel has a stock photo (data/home.ts). Closed strips show it
+// darkened behind the title; the open panel shows it in its right half while
+// the text sits on yellow on the left, so the text always stays readable.
+//
 // Dense on purpose: one compact header row, no empty margins (client brief).
 // -----------------------------------------------------------------------------
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import Image from "next/image";
 import { services } from "@/data/home";
 import Accent from "./Accent";
 import Eyebrow from "./Eyebrow";
@@ -88,6 +93,12 @@ export default function ServicesIndex() {
                   if (window.matchMedia("(hover: hover)").matches) setActive(index);
                 }}
               >
+                {/* Closed strip: photo behind, heavy dark tint so the white title reads */}
+                <div aria-hidden="true" className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${EASE} ${open ? "opacity-0" : "opacity-100"} hidden lg:block`}>
+                  <Image src={service.image} alt="" fill sizes="12vw" className="object-cover grayscale" />
+                  <div className="absolute inset-0 bg-[#0b0a08]/75 transition-colors duration-500 group-hover:bg-[#0b0a08]/55" />
+                </div>
+
                 <button
                   type="button"
                   aria-expanded={open}
@@ -125,12 +136,23 @@ export default function ServicesIndex() {
                   hidden={!open}
                   className="px-5 pb-5 lg:pointer-events-none lg:absolute lg:inset-0 lg:flex lg:flex-col lg:justify-end lg:p-7"
                 >
-                  <div className="lg:pointer-events-auto">
-                    {/* Huge outlined number fills the top-right corner of the open panel */}
+                  {/* Photo: mobile = strip above the text, desktop = right half of the panel */}
+                  <figure
+                    data-panel-in
+                    className="relative mb-4 h-44 overflow-hidden rounded-[0.9rem] sm:h-56 lg:absolute lg:inset-y-3 lg:right-3 lg:mb-0 lg:h-auto lg:w-[46%]"
+                  >
+                    <Image src={service.image} alt={service.alt} fill sizes="(min-width: 1024px) 34vw, 100vw" className="object-cover" />
+                    <figcaption className="absolute right-2 bottom-2 rounded-full bg-black/50 px-2.5 py-1 text-[10px] text-white/80 backdrop-blur-sm">
+                      Photo: {service.credit} / Unsplash
+                    </figcaption>
+                  </figure>
+
+                  <div className="lg:pointer-events-auto lg:max-w-[50%]">
+                    {/* Huge outlined number sits top-right of the text half (photo is on the right) */}
                     <span
                       aria-hidden="true"
                       data-panel-in
-                      className="pointer-events-none absolute top-3 right-5 hidden text-[clamp(7rem,12vw,13rem)] leading-[0.8] font-semibold tracking-[-0.07em] text-transparent [-webkit-text-stroke:1.5px_#0b0a08] lg:block"
+                      className="pointer-events-none absolute top-3 right-[calc(46%+1.75rem)] hidden text-[clamp(7rem,12vw,13rem)] leading-[0.8] font-semibold tracking-[-0.07em] text-transparent [-webkit-text-stroke:1.5px_#0b0a08] lg:block"
                     >
                       {number}
                     </span>

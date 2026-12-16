@@ -23,34 +23,55 @@ export const hero = {
 
 // ---- Services index ------------------------------------------------------------
 // Descriptions are PLACEHOLDER draft copy. `tags` are the small chips shown on hover.
+// `image` = free stock photo from Unsplash (Unsplash License: free for commercial use,
+// no permission needed). Loaded straight from images.unsplash.com (allowed in next.config.ts).
+// `credit` = photographer, shown small on the open panel.
 export const services = [
   {
     title: "Strategy",
+    image: "https://images.unsplash.com/photo-1532622785990-d2c36a76f5a6",
+    alt: "Two people sketching a plan on a whiteboard",
+    credit: "Kaleidico",
     text: "Clear plans built on research: who to reach, where to show up and what to say.",
     tags: ["Research", "Positioning", "Planning"],
   },
   {
     title: "Branding",
+    image: "https://images.unsplash.com/photo-1614036634955-ae5e90f9b9eb",
+    alt: "Yellow branded product packaging",
+    credit: "Brands&People",
     text: "Names, logos and a voice that stay the same from the website to the last ad.",
     tags: ["Identity", "Voice", "Guidelines"],
   },
   {
     title: "Digital Growth",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71",
+    alt: "Performance analytics graphs on a laptop screen",
+    credit: "Luke Chesser",
     text: "SEO, paid ads and social campaigns judged by real enquiries, not vanity numbers.",
     tags: ["SEO", "Paid ads", "Social"],
   },
   {
     title: "Websites",
+    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085",
+    alt: "A laptop showing website code on a desk",
+    credit: "Christopher Gower",
     text: "Fast, clear websites designed to turn visitors into conversations.",
     tags: ["Design", "Development", "CMS"],
   },
   {
     title: "Events",
+    image: "https://images.unsplash.com/photo-1773828755374-0ee802d9f44b",
+    alt: "A speaker presenting to a large audience in an auditorium",
+    credit: "Marwen Larafa",
     text: "Launches and on-ground events planned so the buzz carries over online.",
     tags: ["Launches", "On-ground", "Coverage"],
   },
   {
     title: "Production",
+    image: "https://images.unsplash.com/photo-1632187981988-40f3cbaeef5e",
+    alt: "A film crew around a camera set-up",
+    credit: "Jakob Owens",
     text: "Photo, video and content shot in-house and cut for every platform.",
     tags: ["Photo", "Video", "Reels"],
   },
