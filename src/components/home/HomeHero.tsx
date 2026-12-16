@@ -147,12 +147,27 @@ export default function HomeHero() {
               info (left) · scroll cue (centre) · buttons (right).
               Extra right padding keeps the buttons clear of the floating WhatsApp icon. */}
           <div className="mx-auto grid w-full max-w-[2400px] gap-6 py-6 pr-20 pl-4 sm:pr-24 sm:pl-8 md:grid-cols-[1fr_auto_1fr] md:items-end">
-          {/* Left: buttons (name credit moved to the bottom-right, see below) */}
-          <div data-hero-fade className="order-2 flex flex-wrap items-center gap-3 md:order-none md:flex-nowrap">
-            <PillButton href="/contact">Start a project</PillButton>
-            <PillButton href="/about" tone="ghost">
-              His story
-            </PillButton>
+          {/* Left: name credit, like a signed caption under a portrait.
+              Thin yellow rule on the left edge, big name, role + companies small below,
+              his signature faintly behind. Phones: sits above the buttons. */}
+          <div data-hero-fade className="relative order-1 md:order-none">
+            <Image
+              src="/sandeep-signature.webp"
+              alt=""
+              aria-hidden="true"
+              width={480}
+              height={115}
+              className="pointer-events-none absolute -top-10 left-8 w-[min(60vw,300px)] max-w-none opacity-[0.08] brightness-0 invert"
+            />
+            <div className="relative border-l-2 border-[#f5c400] pl-4 md:pl-5">
+              <p className="text-[clamp(1.7rem,2.6vw,2.6rem)] leading-none font-semibold tracking-[-0.05em] text-[#f4f1ea]">
+                Sandeep Singh
+              </p>
+              <p className="mt-2 text-[11px] tracking-[0.2em] text-[#f5c400] uppercase">{hero.role}</p>
+              <p className="mt-1 text-[11px] leading-relaxed tracking-[0.14em] text-white/50 uppercase">
+                {hero.companies} · {hero.location}
+              </p>
+            </div>
           </div>
 
           {/* Scroll cue: a thin line with a dot travelling down it (CSS animation) */}
@@ -163,27 +178,12 @@ export default function HomeHero() {
             </span>
           </div>
 
-          {/* Right: name credit, like a signed caption under a portrait.
-              Thin yellow rule on the right edge, big name, role + companies small below,
-              his signature faintly behind. Phones: sits above the buttons, left-aligned. */}
-          <div data-hero-fade className="relative order-1 md:order-none md:justify-self-end">
-            <Image
-              src="/sandeep-signature.webp"
-              alt=""
-              aria-hidden="true"
-              width={480}
-              height={115}
-              className="pointer-events-none absolute -top-10 right-8 w-[min(60vw,300px)] max-w-none opacity-[0.08] brightness-0 invert"
-            />
-            <div className="relative border-l-2 border-[#f5c400] pl-4 md:border-r-2 md:border-l-0 md:pr-5 md:pl-0 md:text-right">
-              <p className="text-[clamp(1.7rem,2.6vw,2.6rem)] leading-none font-semibold tracking-[-0.05em] text-[#f4f1ea]">
-                Sandeep Singh
-              </p>
-              <p className="mt-2 text-[11px] tracking-[0.2em] text-[#f5c400] uppercase">{hero.role}</p>
-              <p className="mt-1 text-[11px] leading-relaxed tracking-[0.14em] text-white/50 uppercase">
-                {hero.companies} · {hero.location}
-              </p>
-            </div>
+          {/* Right: buttons */}
+          <div data-hero-fade className="order-2 flex flex-wrap items-center gap-3 md:order-none md:flex-nowrap md:justify-end">
+            <PillButton href="/contact">Start a project</PillButton>
+            <PillButton href="/about" tone="ghost">
+              His story
+            </PillButton>
           </div>
           </div>
         </div>
