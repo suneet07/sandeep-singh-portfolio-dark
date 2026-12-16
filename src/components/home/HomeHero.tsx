@@ -173,12 +173,12 @@ export default function HomeHero() {
           </p>
         </div>
 
-        {/* Info bar: role / scroll cue / buttons */}
+        {/* Bottom bar: buttons (centred on desktop) */}
         <div className="mt-6 border-t border-white/10 bg-[linear-gradient(transparent,#0b0a08_40%)]">
-          {/* Three equal columns, all bottom-aligned on one baseline:
-              info (left) · scroll cue (centre) · buttons (right).
+          {/* Desktop: just the two buttons, centred (scroll cue + services line removed).
+              Phones/tablets: name credit, then buttons.
               Extra right padding keeps the buttons clear of the floating WhatsApp icon. */}
-          <div className="mx-auto grid w-full max-w-[2400px] gap-6 py-6 pr-20 pl-4 sm:pr-24 sm:pl-8 md:grid-cols-[1fr_auto_1fr] md:items-end">
+          <div className="mx-auto flex w-full max-w-[2400px] flex-col gap-6 py-6 pr-20 pl-4 sm:pr-24 sm:pl-8 md:flex-row md:items-end md:justify-between lg:justify-center lg:px-24">
           {/* Left (phones/tablets): name credit, like a signed caption under a portrait.
               Thin yellow rule on the left edge, big name, role + companies small below,
               his signature faintly behind. Phones: sits above the buttons. */}
@@ -194,21 +194,8 @@ export default function HomeHero() {
             </div>
           </div>
 
-          {/* Left (desktop): what he does, one quiet line (name block moved up, see "Middle-left" above) */}
-          <p data-hero-fade className="hidden max-w-[40rem] text-[11px] leading-relaxed tracking-[0.14em] text-white/50 uppercase lg:block">
-            <span className="text-[#f5c400]">●</span> Strategy · Branding · Digital growth · Websites · Events · Production
-          </p>
-
-          {/* Scroll cue: a thin line with a dot travelling down it (CSS animation) */}
-          <div data-hero-fade aria-hidden="true" className="hidden flex-col items-center gap-2 md:flex md:self-end">
-            <span className="text-[10px] tracking-[0.3em] text-white/40 uppercase">Scroll</span>
-            <span className="relative h-8 w-px overflow-hidden bg-white/15">
-              <span className="absolute inset-x-0 top-0 h-3 animate-[scroll-cue_1.8s_cubic-bezier(0.65,0,0.35,1)_infinite] bg-[#f5c400]" />
-            </span>
-          </div>
-
-          {/* Right: buttons */}
-          <div data-hero-fade className="order-2 flex flex-wrap items-center gap-3 md:order-none md:flex-nowrap md:justify-end">
+          {/* Buttons: centred in the bar on desktop */}
+          <div data-hero-fade className="order-2 flex flex-wrap items-center gap-3 md:order-none md:flex-nowrap md:justify-end lg:justify-center">
             <PillButton href="/contact">Start a project</PillButton>
             <PillButton href="/about" tone="ghost">
               His story
