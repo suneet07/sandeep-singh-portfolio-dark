@@ -78,23 +78,30 @@ export const services = [
 ] as const;
 
 // ---- Ventures bento ----------------------------------------------------------------
+// Real details, taken from letsdigitalmarketing.com and fusionviral.com/about-us (Dec 2026).
+// No numbers/stats on purpose: only what the two websites say.
 export const ventures = {
   agency: {
     tag: "The agency",
+    meta: "Since 2019 · Laxmi Nagar, Delhi",
     name: "Lets Digital Marketing",
-    text: "A full-service digital agency for SEO, web development, online advertising and brand building.",
+    logo: { src: "/ldm-logo.webp", w: 420, h: 217 },
+    text: "An AI-powered digital marketing agency that brings businesses new clients. Expert strategy, AI tools and automation work together, for clients across India, Dubai, the USA and Australia.",
+    services: ["SEO & local SEO", "Google Ads (PPC)", "Social media marketing", "Content marketing", "Websites & web apps", "WhatsApp, SMS & email"],
     href: "https://www.letsdigitalmarketing.com/",
-    cta: "Visit letsdigitalmarketing.com",
+    cta: "letsdigitalmarketing.com",
+    photo: { src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71", alt: "Performance analytics graphs on a laptop screen" } // Unsplash, Luke Chesser,
   },
   viral: {
-    tag: "The venture",
+    tag: "The creative studio",
+    meta: "Branding · Production · Events",
     name: "Fusion Viral",
-    text: "Content and campaigns made to travel on social media.", // PLACEHOLDER
-  },
-  ground: {
-    tag: "On ground",
-    name: "Events & *Production*",
-    text: "From the stage to the screen, handled by one team.", // PLACEHOLDER
+    logo: { src: "/fusionviral-logo.webp", w: 1619, h: 248 },
+    text: "A creative production, marketing and branding agency. Fusion Viral helps brands get seen and remembered through storytelling, audience-first campaigns and complete branding support under one roof.",
+    services: ["Branding & identity", "Social media & ads", "Photo & video production", "Content creation", "Corporate events", "Exhibitions & stalls"],
+    href: "https://www.fusionviral.com/",
+    cta: "fusionviral.com",
+    photo: { src: "/gallery/aciia-summit-stage.webp", alt: "Speakers on stage at a summit Sandeep Singh attended" },
   },
 };
 
