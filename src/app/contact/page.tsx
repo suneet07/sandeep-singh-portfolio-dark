@@ -102,7 +102,7 @@ export default function ContactPage() {
               className="absolute inset-0 h-full w-full [filter:grayscale(1)_invert(0.92)_contrast(0.9)]"
             />
             {/* Yellow pin label floating on the map */}
-            <span className="pointer-events-none absolute top-4 left-4 rounded-full bg-[#f5c400] px-4 py-2 text-[12px] font-semibold text-[#0b0a08]">
+            <span className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-[#f5c400] px-4 py-2 text-[12px] font-semibold text-[#0b0a08]">
               ● Laxmi Nagar, New Delhi
             </span>
           </div>
