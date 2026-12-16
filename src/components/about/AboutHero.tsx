@@ -4,6 +4,8 @@
 // cut-out portrait standing in it (head breaks out over the top), fact sheet on
 // the right. Behind everything, his name runs as a huge outlined marquee.
 // Phones: headline, arch + portrait, then the fact sheet.
+// Desktop: teeno columns vertically centred, arch poora dikhta hai (neeche se cut
+// nahi hota) aur headline apna column bharta hai taaki arch beech me balanced lage.
 // -----------------------------------------------------------------------------
 
 import Image from "next/image";
@@ -27,22 +29,22 @@ export default function AboutHero() {
               key={copy}
               className="pr-[0.3em] text-[clamp(7rem,22vw,26rem)] leading-none font-semibold tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_rgba(244,241,234,0.09)]"
             >
-              Sandeep Singh — Sandeep Singh —
+              Sandeep Singh · Sandeep Singh ·
             </span>
           ))}
         </div>
       </div>
 
-      <div className="mx-auto grid h-full w-full max-w-[2400px] gap-8 lg:grid-cols-[1fr_minmax(20rem,30vw)_1fr] lg:items-end lg:gap-10">
+      <div className="mx-auto grid h-full w-full max-w-[2400px] gap-8 lg:grid-cols-[1fr_minmax(20rem,30vw)_1fr] lg:items-center lg:gap-[3vw]">
         {/* ---- Left: headline ---- */}
-        <div className="lg:self-center lg:pb-[8vh]">
+        <div>
           <Eyebrow index="00" dark>
             About
           </Eyebrow>
           <h1
             id="about-heading"
             data-reveal
-            className="mt-4 text-[clamp(2.8rem,5vw,6rem)] leading-[0.9] font-semibold tracking-[-0.06em]"
+            className="mt-4 text-[clamp(2.8rem,5.6vw,8rem)] leading-[0.9] font-semibold tracking-[-0.06em]"
           >
             <Accent text="The founder behind *two* brands." accentClass="text-[#f5c400]" />
           </h1>
@@ -53,11 +55,11 @@ export default function AboutHero() {
         </div>
 
         {/* ---- Middle: yellow arch + portrait ---- */}
-        <div data-reveal className="relative mx-auto h-[min(72vh,34rem)] w-full max-w-[24rem] lg:h-[84%] lg:max-w-none">
+        <div data-reveal className="relative mx-auto h-[min(72vh,34rem)] w-full max-w-[24rem] lg:h-[min(80%,60rem)] lg:max-w-none">
           {/* The arch (rounded top) sits a bit lower than the image so his head pops out */}
-          <div aria-hidden="true" className="absolute inset-x-0 top-[14%] bottom-0 rounded-t-[999px] bg-[#f5c400]" />
+          <div aria-hidden="true" className="absolute inset-x-0 top-[14%] bottom-0 rounded-t-[999px] rounded-b-[1.5rem] bg-[#f5c400]" />
           {/* Thin ring echoing the arch */}
-          <div aria-hidden="true" className="absolute -inset-x-3 top-[11%] bottom-0 rounded-t-[999px] border border-[#f5c400]/40" />
+          <div aria-hidden="true" className="absolute -inset-x-3 top-[11%] -bottom-3 rounded-t-[999px] rounded-b-[2rem] border border-[#f5c400]/40" />
           <Image
             src={portrait}
             alt="Sandeep Singh in a black suit and blue glasses"
@@ -72,7 +74,7 @@ export default function AboutHero() {
         </div>
 
         {/* ---- Right: fact sheet ---- */}
-        <dl data-reveal-stagger className="border-t border-white/15 pb-10 lg:self-center lg:pb-[8vh]">
+        <dl data-reveal-stagger className="border-t border-white/15 pb-10 lg:pb-0">
           {facts.map((fact, index) => (
             <div key={fact.label} className="grid grid-cols-[2rem_6.5rem_1fr] items-baseline gap-2 border-b border-white/15 py-3">
               <span className="text-[11px] text-[#f5c400] tabular-nums">{String(index + 1).padStart(2, "0")}</span>
