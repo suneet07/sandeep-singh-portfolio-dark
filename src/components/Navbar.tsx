@@ -108,14 +108,14 @@ export default function Navbar() {
     <>
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#0b0a08] text-[#f4f1ea]">
         <div className="mx-auto grid h-[var(--navbar-offset)] w-full max-w-[2400px] grid-cols-[1fr_auto] items-stretch gap-6 px-4 sm:px-8 lg:grid-cols-[1fr_auto_1fr]">
-          {/* Wordmark: name + role, text only */}
+          {/* Home link: just his signature (name + role now live in the hero, bottom-right) */}
           <Link
             href="/"
             onClick={select}
-            className="flex w-fit flex-col justify-center leading-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f5c400]"
+            aria-label="Sandeep Singh, home"
+            className="flex w-fit items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f5c400]"
           >
-            <span className="text-[19px] font-semibold tracking-[-0.04em]">Sandeep Singh</span>
-            <span className="mt-1.5 text-[10px] font-medium tracking-[0.18em] text-white/45 uppercase">Founder &amp; CEO, LDM</span>
+            <Image src="/sandeep-signature.webp" alt="" width={480} height={115} priority className="h-8 w-auto brightness-0 invert transition-opacity hover:opacity-75" />
           </Link>
 
           {/* Desktop links */}
