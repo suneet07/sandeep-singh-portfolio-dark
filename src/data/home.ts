@@ -90,7 +90,7 @@ export const ventures = {
     services: ["SEO & local SEO", "Google Ads (PPC)", "Social media marketing", "Content marketing", "Websites & web apps", "WhatsApp, SMS & email"],
     href: "https://www.letsdigitalmarketing.com/",
     cta: "letsdigitalmarketing.com",
-    photo: { src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71", alt: "Performance analytics graphs on a laptop screen" } // Unsplash, Luke Chesser,
+    photo: { src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71", alt: "Performance analytics graphs on a laptop screen" }, // Unsplash, Luke Chesser
   },
   viral: {
     tag: "The creative studio",
