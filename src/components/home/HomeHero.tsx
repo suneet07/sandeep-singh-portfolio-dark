@@ -126,6 +126,36 @@ export default function HomeHero() {
         />
       )}
 
+      {/* ---- 2b. Middle-left (desktop only): name + intro, so the dark area under
+          "Building" isn't empty. Vertically centred between the two type lines,
+          left edge lines up with the headline. ---- */}
+      <div className="pointer-events-none absolute inset-x-0 top-[57%] z-20 hidden -translate-y-1/2 lg:block">
+        <div data-hero-fade className="pointer-events-auto mx-auto w-full max-w-[2400px] px-8">
+          <div className="relative w-[min(33vw,40rem)]">
+            <Image
+              src="/sandeep-signature.webp"
+              alt=""
+              aria-hidden="true"
+              width={480}
+              height={115}
+              className="pointer-events-none absolute -top-16 left-24 w-[min(26vw,380px)] max-w-none opacity-[0.08] brightness-0 invert"
+            />
+            <div className="relative border-l-2 border-[#f5c400] pl-6">
+              <p className="text-[11px] tracking-[0.22em] text-white/45 uppercase">Hello, I&apos;m</p>
+              <p className="mt-2 text-[clamp(2.4rem,4.2vw,5.6rem)] leading-[0.9] font-semibold tracking-[-0.055em] text-[#f4f1ea]">
+                Sandeep Singh
+              </p>
+              <p className="mt-3 text-[12px] tracking-[0.2em] text-[#f5c400] uppercase">
+                {hero.role} · {hero.location}
+              </p>
+              <p className="mt-4 text-[clamp(15px,1.05vw,18px)] leading-relaxed text-white/60">
+                I run {hero.companies.replace(" — ", " and ")}: strategy, branding, websites, events and production from one team.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* ---- 3. Front type + info bar (in front of the portrait) ---- */}
       <div className="relative z-20 mt-auto">
         {/* Same max width + side padding as the back type, so both lines share one edge */}
@@ -147,10 +177,10 @@ export default function HomeHero() {
               info (left) · scroll cue (centre) · buttons (right).
               Extra right padding keeps the buttons clear of the floating WhatsApp icon. */}
           <div className="mx-auto grid w-full max-w-[2400px] gap-6 py-6 pr-20 pl-4 sm:pr-24 sm:pl-8 md:grid-cols-[1fr_auto_1fr] md:items-end">
-          {/* Left: name credit, like a signed caption under a portrait.
+          {/* Left (phones/tablets): name credit, like a signed caption under a portrait.
               Thin yellow rule on the left edge, big name, role + companies small below,
               his signature faintly behind. Phones: sits above the buttons. */}
-          <div data-hero-fade className="relative order-1 md:order-none">
+          <div data-hero-fade className="relative order-1 md:order-none lg:hidden">
             <Image
               src="/sandeep-signature.webp"
               alt=""
@@ -169,6 +199,11 @@ export default function HomeHero() {
               </p>
             </div>
           </div>
+
+          {/* Left (desktop): what he does, one quiet line (name block moved up, see "Middle-left" above) */}
+          <p data-hero-fade className="hidden max-w-[40rem] text-[11px] leading-relaxed tracking-[0.14em] text-white/50 uppercase lg:block">
+            <span className="text-[#f5c400]">●</span> Strategy · Branding · Digital growth · Websites · Events · Production
+          </p>
 
           {/* Scroll cue: a thin line with a dot travelling down it (CSS animation) */}
           <div data-hero-fade aria-hidden="true" className="hidden flex-col items-center gap-2 md:flex md:self-end">
