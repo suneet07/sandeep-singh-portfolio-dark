@@ -1,0 +1,63 @@
+﻿.about-banner {
+  overflow: hidden;
+  margin-top: calc(-1 * var(--navbar-offset));
+  padding-top: var(--navbar-offset);
+  background: radial-gradient(ellipse at 50% 45%, #ffe0a3 0%, #fff0ce 44%, transparent 76%), #fffdfa;
+  color: #191511;
+}
+
+.about-banner-inner {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: min(100% - 2rem, 76rem);
+  height: clamp(28rem, 48vw, 37rem);
+  margin-inline: auto;
+}
+
+.about-banner-greeting {
+  position: absolute;
+  inset: 11% 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: clamp(7rem, 18cqw, 14rem);
+  font-size: clamp(5rem, 13cqw, 10rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 0.85;
+  letter-spacing: -0.055em;
+}
+
+.about-banner-portrait {
+  position: absolute;
+  inset: 5% 0 0;
+  width: min(40vw, 28.75rem);
+  margin-inline: auto;
+  overflow: hidden;
+  mask-image: linear-gradient(#000 75%, transparent 99%);
+}
+
+.about-banner-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 639px) {
+  .about-banner-inner {
+    height: clamp(24rem, 107vw, 32rem);
+  }
+
+  .about-banner-greeting {
+    top: 6%;
+    gap: 0.18em;
+    font-size: clamp(3.25rem, 16cqw, 5.65rem);
+  }
+
+  .about-banner-portrait {
+    inset: 20% 0 18%;
+    width: min(70vw, 21rem);
+    mask-image: linear-gradient(#000 54%, transparent 99%);
+  }
+}
