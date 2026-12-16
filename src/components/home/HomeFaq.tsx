@@ -36,7 +36,7 @@ export default function HomeFaq() {
       <div className="mx-auto grid w-full max-w-[2400px] gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
         {/* ---- Left: heading ---- */}
         <div className="lg:sticky lg:top-[calc(var(--navbar-offset)+2rem)] lg:self-start">
-          <Eyebrow index="04">FAQ</Eyebrow>
+          <Eyebrow index="05">FAQ</Eyebrow>
           <h2 id="faq-heading" data-reveal className="mt-6 text-[clamp(2.6rem,5vw,4.6rem)] leading-[0.92] font-semibold tracking-[-0.055em]">
             <Accent text="Questions, *answered.*" />
           </h2>

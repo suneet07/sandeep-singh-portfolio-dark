@@ -5,6 +5,7 @@
 //   3. ServicesIndex   big editorial list; yellow wipe on hover
 //   4. VenturesBento   LDM / Fusion Viral / Events cards with 3D tilt
 //   5. WhoIAm          pinned portrait + paragraph that fills in on scroll
+//   5b. MomentsGrid    real photos (awards, summits) from Instagram
 //   6. NumbersBand     counters (placeholder numbers)
 //   7. HomeFaq         dark FAQ accordion
 //   8. FinalCta        giant closing line + contact buttons
@@ -18,6 +19,7 @@ import FinalCta from "@/components/home/FinalCta";
 import HomeFaq from "@/components/home/HomeFaq";
 import HomeHero from "@/components/home/HomeHero";
 import HomeReveals from "@/components/home/HomeReveals";
+import MomentsGrid from "@/components/home/MomentsGrid";
 import NumbersBand from "@/components/home/NumbersBand";
 import ServicesIndex from "@/components/home/ServicesIndex";
 import VenturesBento from "@/components/home/VenturesBento";
@@ -37,6 +39,7 @@ export default function Home() {
       <ServicesIndex />
       <VenturesBento />
       <WhoIAm />
+      <MomentsGrid />
       <NumbersBand />
       <HomeFaq />
       <FinalCta />
