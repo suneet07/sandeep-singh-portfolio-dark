@@ -113,6 +113,16 @@ export default function HomeHero() {
         </p>
       </div>
 
+      {/* ---- 1b. His signature, huge and faint, BEHIND the portrait (canvas sits above it) ---- */}
+      <Image
+        src="/sandeep-signature.webp"
+        alt=""
+        aria-hidden="true"
+        width={480}
+        height={115}
+        className="pointer-events-none absolute top-[52%] left-1/2 z-0 w-[min(120vw,1700px)] max-w-none -translate-x-1/2 -translate-y-1/2 -rotate-6 opacity-[0.07] brightness-0 invert"
+      />
+
       {/* ---- 2. Three.js canvas (portrait + dust) ---- */}
       <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 z-10 size-full" />
       {webglFailed && (
@@ -132,14 +142,6 @@ export default function HomeHero() {
       <div className="pointer-events-none absolute inset-x-0 top-[57%] z-20 hidden -translate-y-1/2 lg:block">
         <div data-hero-fade className="pointer-events-auto mx-auto w-full max-w-[2400px] px-8">
           <div className="relative w-[min(33vw,40rem)]">
-            <Image
-              src="/sandeep-signature.webp"
-              alt=""
-              aria-hidden="true"
-              width={480}
-              height={115}
-              className="pointer-events-none absolute -top-16 left-24 w-[min(26vw,380px)] max-w-none opacity-[0.08] brightness-0 invert"
-            />
             <div className="relative border-l-2 border-[#f5c400] pl-6">
               <p className="text-[11px] tracking-[0.22em] text-white/45 uppercase">Hello, I&apos;m</p>
               <p className="mt-2 text-[clamp(2.4rem,4.2vw,5.6rem)] leading-[0.9] font-semibold tracking-[-0.055em] text-[#f4f1ea]">
@@ -181,14 +183,6 @@ export default function HomeHero() {
               Thin yellow rule on the left edge, big name, role + companies small below,
               his signature faintly behind. Phones: sits above the buttons. */}
           <div data-hero-fade className="relative order-1 md:order-none lg:hidden">
-            <Image
-              src="/sandeep-signature.webp"
-              alt=""
-              aria-hidden="true"
-              width={480}
-              height={115}
-              className="pointer-events-none absolute -top-10 left-8 w-[min(60vw,300px)] max-w-none opacity-[0.08] brightness-0 invert"
-            />
             <div className="relative border-l-2 border-[#f5c400] pl-4 md:pl-5">
               <p className="text-[clamp(1.7rem,2.6vw,2.6rem)] leading-none font-semibold tracking-[-0.05em] text-[#f4f1ea]">
                 Sandeep Singh
